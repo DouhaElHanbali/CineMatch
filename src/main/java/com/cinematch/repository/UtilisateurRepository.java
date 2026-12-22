@@ -1,4 +1,17 @@
 package com.cinematch.repository;
 
-public class UtilisateurRepository {
+import com.cinematch.entity.Utilisateur;
+import java.util.List;
+
+public interface UtilisateurRepository {
+
+    Utilisateur findById(Long id);
+
+    Utilisateur findByEmail(String email);
+
+    List<Utilisateur> findAll();
+
+    void save(Utilisateur user);
+
+    void delete(Long id);
 }

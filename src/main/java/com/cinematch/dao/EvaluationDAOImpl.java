@@ -1,4 +1,67 @@
 package com.cinematch.dao;
 
-public class EvaluationDAOImpl {
+import com.cinematch.entity.Evaluation;
+import com.cinematch.repository.EvaluationRepository;
+import jakarta.persistence.EntityManager;
+import java.util.List;
+
+public class EvaluationDAOImpl
+        implements EvaluationRepository {
+
+    private final EntityManager em;
+
+    public EvaluationDAOImpl(EntityManager em) {
+        this.em = em;
+    }
+
+    @Override
+    public Evaluation findById(Long id) {
+
+        return em.find(Evaluation.class, id);
+    }
+
+    @Override
+    public List<Evaluation> findByUser(Long userId) {
+
+        return em.createQuery(
+                        "SELECT e FROM Evaluation e " +
+                                "WHERE e.utilisateur.id = :userId",
+                        Evaluation.class
+                )
+                .setParameter("userId", userId)
+                .getResultList();
+    }
+
+    @Override
+    public List<Evaluation> findByFilm(Long filmId) {
+
+        return em.createQuery(
+                        "SELECT e FROM Evaluation e " +
+                                "WHERE e.film.id = :filmId",
+                        Evaluation.class
+                )
+                .setParameter("filmId", filmId)
+                .getResultList();
+    }
+
+    @Override
+    public void save(Evaluation evaluation) {
+
+        if (evaluation.getId() == null) {
+            em.persist(evaluation);
+        } else {
+            em.merge(evaluation);
+        }
+    }
+
+    @Override
+    public void delete(Long id) {
+
+        Evaluation evaluation =
+                em.find(Evaluation.class, id);
+
+        if (evaluation != null) {
+            em.remove(evaluation);
+        }
+    }
 }

@@ -1,4 +1,6 @@
 package com.cinematch.entity;
 
-public class Role {
+public enum Role {
+    USER,
+    ADMIN
 }

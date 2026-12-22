@@ -28,13 +28,15 @@ public class RecommendationService {
 
     public List<Recommandation> consulterRecommandations(Utilisateur user) {
         verifierUser(user);
-        return recommandationRepository.findByUtilisateur(user.getId());
+        // return recommandationRepository.findByUtilisateur(user.getId());
+        return recommandationRepository.findByUser(user.getId());
     }
 
     public List<Recommandation> genererRecommandations(Utilisateur user) {
         verifierUser(user);
         List<Evaluation> toutesNotes = evaluationRepository.findAll();
-        List<Evaluation> mesNotes = evaluationRepository.findByUtilisateur(user.getId());
+        // List<Evaluation> mesNotes = evaluationRepository.findByUtilisateur(user.getId());
+        List<Evaluation> mesNotes = evaluationRepository.findByUser(user.getId());
         List<Film> films = filmRepository.findAll();
 
         List<Recommandation> resultat = new ArrayList<Recommandation>();
@@ -63,9 +65,11 @@ public class RecommendationService {
             }
         }
 
-        recommandationRepository.deleteByUtilisateur(user.getId());
+        // recommandationRepository.deleteByUtilisateur(user.getId());
+        recommandationRepository.deleteByUser(user.getId());
         for (Recommandation recommandation : resultat) {
-            recommandationRepository.save(recommandation);
+            // recommandationRepository.save(recommandation);
+            recommandationRepository.saveAll(resultat);
         }
         return resultat;
     }

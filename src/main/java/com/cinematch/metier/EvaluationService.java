@@ -29,7 +29,10 @@ public class EvaluationService {
         if (film == null) {
             throw new ErreurMetier("Film introuvable.");
         }
-        if (evaluationRepository.findByUtilisateurAndFilm(user.getId(), filmId) != null) {
+//        if (evaluationRepository.findByUtilisateurAndFilm(user.getId(), filmId) != null) {
+//            throw new ErreurMetier("Vous avez déjà évalué ce film.");
+//        }
+        if (evaluationRepository.findByUserAndFilm(user.getId(), filmId) != null) {
             throw new ErreurMetier("Vous avez déjà évalué ce film.");
         }
 
@@ -52,7 +55,8 @@ public class EvaluationService {
         evaluation.setNote(nouvelleNote);
         evaluation.setCommentaire(commentaire);
         evaluation.setDateEvaluation(LocalDateTime.now());
-        evaluationRepository.update(evaluation);
+        // evaluationRepository.update(evaluation);
+        evaluationRepository.save(evaluation);
     }
 
     public void supprimerEvaluation(Utilisateur user, Long evaluationId) {
@@ -64,7 +68,8 @@ public class EvaluationService {
 
     public List<Evaluation> consulterMesEvaluations(Utilisateur user) {
         verifierUser(user);
-        return evaluationRepository.findByUtilisateur(user.getId());
+        // return evaluationRepository.findByUtilisateur(user.getId());
+        return evaluationRepository.findByUser(user.getId());
     }
 
     private Evaluation trouverEvaluation(Long id) {

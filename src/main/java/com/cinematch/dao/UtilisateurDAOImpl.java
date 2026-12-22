@@ -5,8 +5,7 @@ import com.cinematch.repository.UtilisateurRepository;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 
-public class UtilisateurDAOImpl
-        implements UtilisateurRepository {
+public class UtilisateurDAOImpl implements UtilisateurRepository {
 
     private final EntityManager em;
 

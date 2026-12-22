@@ -14,6 +14,11 @@ public class GenreDAOImpl implements GenreRepository {
     }
 
     @Override
+    public Genre findById(Long id) {
+        return em.find(Genre.class, id);
+    }
+
+    @Override
     public List<Genre> findAll() {
 
         return em.createQuery(

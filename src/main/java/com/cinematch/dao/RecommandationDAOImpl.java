@@ -5,8 +5,7 @@ import com.cinematch.repository.RecommandationRepository;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 
-public class RecommandationDAOImpl
-        implements RecommandationRepository {
+public class RecommandationDAOImpl implements RecommandationRepository {
 
     private final EntityManager em;
 
@@ -39,5 +38,15 @@ public class RecommandationDAOImpl
                 em.merge(recommandation);
             }
         }
+    }
+
+    @Override
+    public void deleteByUser(Long userId) {
+        em.createQuery(
+                        "DELETE FROM Recommandation r " +
+                                "WHERE r.utilisateur.id = :userId"
+                )
+                .setParameter("userId", userId)
+                .executeUpdate();
     }
 }

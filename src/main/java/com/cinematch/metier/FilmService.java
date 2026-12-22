@@ -49,7 +49,8 @@ public class FilmService {
         if (film.getId() == null || filmRepository.findById(film.getId()) == null) {
             throw new ErreurMetier("Film introuvable.");
         }
-        filmRepository.update(film);
+        // filmRepository.update(film);
+        filmRepository.save(film);
     }
 
     public void supprimerFilm(Utilisateur acteur, Long filmId) {

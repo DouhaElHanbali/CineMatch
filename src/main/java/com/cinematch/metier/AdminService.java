@@ -43,7 +43,8 @@ public class AdminService {
             throw new ErreurMetier("Cette opération ne peut pas modifier un compte Admin.");
         }
         user.setActif(actif);
-        utilisateurRepository.update(user);
+        // utilisateurRepository.update(user);
+        utilisateurRepository.save(user);
     }
 
     public List<Evaluation> consulterToutesEvaluations(Utilisateur admin) {
